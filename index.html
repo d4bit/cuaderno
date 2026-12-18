@@ -143,7 +143,7 @@
   .fit i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); display: inline-block; }
   .fit i.on { background: var(--accent); }
   .fit span { font-size: 12px; color: var(--muted); margin-left: 4px; }
-  a.btn, button.btn { display: inline-flex; align-items: center; justify-content: center; font: inherit; font-weight: 600; font-size: 14px; color: var(--accent); text-decoration: none; min-height: 40px; padding: 6px 14px; border: 1.5px solid var(--accent); border-radius: 999px; background: transparent; cursor: pointer; line-height: 1.3; }
+  a.btn, button.btn, label.btn { display: inline-flex; align-items: center; justify-content: center; font: inherit; font-weight: 600; font-size: 14px; color: var(--accent); text-decoration: none; min-height: 40px; padding: 6px 14px; border: 1.5px solid var(--accent); border-radius: 999px; background: transparent; cursor: pointer; line-height: 1.3; }
   a.btn:active, button.btn:active { background: var(--accent-soft); }
   button.btn.solid { background: var(--accent); color: var(--accent-ink); }
   button.btn.ghost { border-color: var(--line); color: var(--ink); }
@@ -374,7 +374,54 @@
   .flash { animation: flash 1.4s ease-out; }
   @keyframes flash { 0% { box-shadow: inset 0 0 0 2px var(--accent); background: var(--accent-soft); } 100% { box-shadow: inset 0 0 0 2px transparent; } }
   @media (prefers-reduced-motion: reduce) { #toast { transition: none; } .flash { animation: none; } }
-  @media (min-width: 480px) { .provs { grid-template-columns: repeat(8, 1fr); } .prov b { font-size: 22px; } }
+  .provs { grid-template-columns: repeat(3, 1fr); }
+
+  /* ---- Mi semana en Primaprix ---- */
+  .turno { background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px; display: grid; gap: 10px; }
+  .turno .th { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .turno .th h2 { font-size: 18px; }
+  .tdia { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; }
+  .tdia + .tdia { border-top: 1px solid var(--line); padding-top: 10px; }
+  .tdia .k { grid-column: 1; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .tdia .v { grid-column: 1; font-family: var(--display); font-weight: 700; font-size: 19px; line-height: 1.2; }
+  .tdia .v .cod { font-family: var(--body); font-size: 13px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 1px 6px; margin-right: 6px; vertical-align: 2px; }
+  .tdia .s { grid-column: 1; color: var(--muted); font-size: 15px; }
+  .tdia .s b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .tdia .go { grid-column: 2; grid-row: 1 / span 3; }
+  .tdia.libre .v { color: var(--ok); }
+  .tdia.vacio .v { color: var(--muted); font-family: var(--body); font-weight: 600; font-size: 16px; }
+  a.llegar { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+  #semana-view .back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px 0 4px; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+  .wknav { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 8px; background: var(--surface-2); border-radius: 14px; padding: 4px; }
+  .wknav button { min-height: 44px; border: 0; border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: 20px; font-weight: 700; cursor: pointer; }
+  .wknav span { text-align: center; font-weight: 600; }
+  .dias { display: grid; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .dia { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--line); width: 100%; text-align: left; font: inherit; color: inherit; background: none; border-left: 0; border-right: 0; border-bottom: 0; cursor: pointer; min-height: 64px; }
+  .dia:first-child { border-top: 0; }
+  .dia .dd { grid-row: 1 / span 2; text-align: center; line-height: 1.1; }
+  .dia .dd small { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .dia .dd b { font-family: var(--display); font-size: 22px; }
+  .dia .dt { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dia .dh { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .dia .ed { grid-column: 3; grid-row: 1 / span 2; color: var(--accent); font-size: 14px; font-weight: 600; }
+  .dia.hoy { background: var(--accent-soft); }
+  .dia.hoy .dd b { color: var(--accent); }
+  .dia.libre .dt { color: var(--ok); }
+  .dia.vacio .dt { color: var(--muted); font-weight: 400; }
+  .fotocuad img { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; }
+  .fotocuad .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tienda { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--line); }
+  .tienda:first-child { border-top: 0; }
+  .tienda input { grid-row: 1 / span 2; font: inherit; font-weight: 700; font-size: 16px; text-align: center; text-transform: uppercase; padding: 8px 4px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--ground); color: var(--ink); width: 100%; }
+  .tienda b { font-weight: 600; }
+  .tienda small { color: var(--muted); font-size: 14px; }
+  .tienda a { grid-column: 3; grid-row: 1 / span 2; font-size: 14px; font-weight: 600; }
+  .opts { display: grid; gap: 6px; max-height: 46dvh; overflow-y: auto; }
+  .opt { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 0 10px; align-items: center; text-align: left; font: inherit; min-height: 50px; padding: 6px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--ground); color: var(--ink); cursor: pointer; }
+  .opt .oc { grid-row: 1 / span 2; font-weight: 700; color: var(--accent); text-align: center; }
+  .opt small { color: var(--muted); font-size: 13px; }
+  .opt.on { border-color: var(--accent); background: var(--accent-soft); }
+  .opt.libre .oc { color: var(--ok); }
 </style>
 </head>
 <body>
@@ -393,6 +440,7 @@
 
 <main id="app" hidden></main>
 <main id="coches-view" hidden></main>
+<main id="semana-view" hidden></main>
 
 <div id="cvwrap" hidden role="dialog" aria-modal="true" aria-labelledby="cvfor">
   <div id="cvbar"><strong id="cvfor"></strong><button type="button" id="cvclose">Cerrar</button><button type="button" class="solid" id="cvprint">Guardar PDF</button></div>
@@ -409,7 +457,7 @@
   <form method="dialog" id="form-oferta">
     <h2 id="dlg-oferta-title">Nueva oferta</h2>
     <div class="f2">
-      <div class="f"><label>Provincia</label><select name="provincia" required></select></div>
+      <div class="f"><label>Zona</label><select name="zona" required></select></div>
       <div class="f"><label>Estado</label><select name="estado"></select></div>
     </div>
     <div class="f"><label>Entidad</label><input name="entidad" required placeholder="Residencia, asociación, ayuntamiento…"></div>
@@ -459,6 +507,19 @@
   </form>
 </dialog>
 
+
+<dialog id="dlg-dia">
+  <form method="dialog" id="form-dia">
+    <h2 id="dlg-dia-title">Día</h2>
+    <div class="f"><label for="dia-cod">Código de la tienda (como sale en el cuadrante)</label><input id="dia-cod" name="cod" autocomplete="off" autocapitalize="characters" placeholder="Escríbelo o elige abajo"></div>
+    <div class="opts" id="dia-opts" role="group" aria-label="Tienda"></div>
+    <div class="f"><label for="dia-h">Horario</label><input id="dia-h" name="h" autocomplete="off" placeholder="10:00-14:00 y 17:00-21:00"></div>
+    <div class="actions">
+      <button type="button" class="btn danger sm" id="dia-borrar">Quitar</button>
+      <div class="right"><button type="button" class="btn ghost" id="dia-cancel">Cancelar</button><button type="submit" class="btn solid">Guardar</button></div>
+    </div>
+  </form>
+</dialog>
 <dialog id="dlg-token">
   <form method="dialog" id="form-token">
     <h2>Conectar para que David vea tus cambios</h2>
@@ -482,7 +543,9 @@
   var form = document.getElementById('pinform'), pinEl = document.getElementById('pin'), err = document.getElementById('err'), rem = document.getElementById('rem');
   var savebar = document.getElementById('savebar'), savemsg = document.getElementById('savemsg');
   var PROVS = ['Sevilla', 'Cádiz', 'Huelva', 'Córdoba', 'Málaga', 'Granada', 'Almería', 'Jaén'];
-  var PRIO = { 'Sevilla': 1, 'Cádiz': 1 };
+  var PRIO = { 'Sevilla': 1, 'Jerez': 1, 'Cádiz': 1 };
+  var ZONAS = ['Sevilla', 'Jerez', 'Cádiz'], ZLAB = { 'Sevilla': 'Sevilla y alrededores', 'Jerez': 'Jerez y alrededores', 'Cádiz': 'Cádiz y alrededores', 'Otras': 'Otras zonas' };
+  function zonaOf(o) { if (ZONAS.indexOf(o.zona) >= 0) return o.zona; if (o.provincia === 'Sevilla') return 'Sevilla'; if (o.provincia === 'Cádiz') return /jerez|sanl[uú]car/i.test(o.localidad || '') ? 'Jerez' : 'Cádiz'; return 'Otras'; }
   var ESTADOS = ['Nueva', 'En estudio', 'Preparando', 'Enviada', 'Contacto', 'Entrevista', 'Oferta', 'Descartada', 'Sin respuesta', 'Rechazada'];
   var SECTIONS = [['ofertas', 'Ofertas'], ['bolsas', 'Bolsas'], ['centros', 'Centros'], ['candidaturas', 'Candidaturas']];
   var DATA = null, PIN = null, LOADED_CT = null, filtro = 'Todas', editing = false, dirty = false, verDesc = false;
@@ -540,11 +603,11 @@
   }
   var chev = '<svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg>';
   function groupByProv(items) {
-    var g = {}; PROVS.forEach(function (p) { g[p] = []; }); g['Otras'] = [];
-    items.forEach(function (o) { var p = PROVS.indexOf(o.provincia) >= 0 ? o.provincia : 'Otras'; g[p].push(o); });
+    var g = {}; ZONAS.forEach(function (p) { g[p] = []; }); g['Otras'] = [];
+    items.forEach(function (o) { g[zonaOf(o)].push(o); });
     return g;
   }
-  function provOf(o) { return o.modalidad === 'Remoto' ? 'Remoto' : PROVS.indexOf(o.provincia) >= 0 ? o.provincia : 'Otras'; }
+  function provOf(o) { return o.modalidad === 'Remoto' ? 'Remoto' : zonaOf(o); }
   function trackOf(o) { return o.modalidad === 'Remoto' ? 'remoto' : o.ambito === 'Comercio' ? 'tienda' : 'psico'; }
   function activa(o) { return o.estado !== 'Descartada'; }
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (_) { return d; } }
@@ -585,7 +648,12 @@
 
   /* ---------- decisiones de un toque (se guardan solas) ---------- */
   var pend = lsGet('bitacora_pendientes', {}) || {};
-  function applyPending(d) { (d.ofertas || []).forEach(function (o) { var k = okey(o); if (pend[k]) o.estado = pend[k]; }); }
+  var pendC = lsGet('bitacora_cuad_pend', {}) || {};
+  function applyPending(d) {
+    (d.ofertas || []).forEach(function (o) { var k = okey(o); if (pend[k]) o.estado = pend[k]; });
+    if (pendC.dias) { d.cuadrante = d.cuadrante || {}; Object.keys(pendC.dias).forEach(function (f) { if (pendC.dias[f]) d.cuadrante[f] = pendC.dias[f]; else delete d.cuadrante[f]; }); }
+    if (pendC.codigos) (d.tiendas || []).forEach(function (t) { if (t.id in pendC.codigos) t.codigo = pendC.codigos[t.id]; });
+  }
   var syncTimer = null, syncing = false;
   function setEstado(o, e) {
     o.estado = (o.estado === e) ? 'Nueva' : e;
@@ -606,10 +674,10 @@
       var remotePl = JSON.parse(decodeURIComponent(escape(atob(cur.content.replace(/\n/g, '')))));
       var remote = await decrypt(remotePl, PIN); applyPending(remote);
       var payload = await encrypt(remote, PIN);
-      var body = JSON.stringify({ message: 'Fátima marca ofertas ' + new Date().toISOString().slice(0, 16), content: btoa(unescape(encodeURIComponent(JSON.stringify(payload)))), sha: cur.sha, branch: 'main' });
+      var body = JSON.stringify({ message: 'Cambios de Fátima ' + new Date().toISOString().slice(0, 16), content: btoa(unescape(encodeURIComponent(JSON.stringify(payload)))), sha: cur.sha, branch: 'main' });
       var p = await fetch(api, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, hdr), body: body });
       if (!p.ok) throw new Error('No se ha podido guardar ahora. Lo tienes guardado en el móvil; prueba en un rato.');
-      pend = {}; lsSet('bitacora_pendientes', pend); LOADED_CT = payload.ct;
+      pend = {}; lsSet('bitacora_pendientes', pend); pendC = {}; lsSet('bitacora_cuad_pend', pendC); LOADED_CT = payload.ct;
       toast('Guardado. David ya lo ve.');
     } catch (e) { toast(e.message, 'Reintentar', function () { sync(); }); }
     syncing = false;
@@ -676,7 +744,7 @@
   }
 
   /* ---------- lista de ofertas ---------- */
-  var track = null, openGroups = { 'psico:Sevilla': 1, 'psico:Cádiz': 1, 'tienda:Sevilla': 1, 'remoto:Remoto': 1 }, verMas = false;
+  var track = null, openGroups = { 'psico:Sevilla': 1, 'psico:Jerez': 1, 'psico:Cádiz': 1, 'remoto:Remoto': 1 }, verMas = false;
   function renderOfertas() {
     var box = document.getElementById('ofertas-box'); if (!box) return;
     var all = DATA.ofertas || [];
@@ -687,17 +755,17 @@
     if (!verDesc) of = of.filter(activa);
     var g = groupByProv(of), h = '';
     if (track === 'remoto') { g = { 'Remoto': of }; }
-    var provsWith = (track === 'remoto' ? ['Remoto'] : PROVS.concat(['Otras'])).filter(function (p) { return g[p] && g[p].length; });
+    var provsWith = (track === 'remoto' ? ['Remoto'] : ZONAS.concat(['Otras'])).filter(function (p) { return g[p] && g[p].length; });
     if (editing) h += '<div class="editbar"><button type="button" class="btn solid sm" data-add-oferta="">+ Añadir oferta</button></div>';
     if (!provsWith.length) {
-      h += '<div class="panel empty">' + cat('sleep') + '<p class="muted">' + esc(mine.length ? 'Nada con este filtro. Prueba con «Todas».' : 'Cuando haya ofertas aparecen aquí, por provincia.') + '</p></div>';
+      h += '<div class="panel empty">' + cat('sleep') + '<p class="muted">' + esc(mine.length ? 'Nada con este filtro. Prueba con «Todas».' : 'Cuando haya ofertas aparecen aquí, por zona.') + '</p></div>';
     } else {
       provsWith.forEach(function (p) {
         var arr = g[p].slice().sort(function (a, b) { return (isNew(b) - isNew(a)) || ((+b.encaje || 0) - (+a.encaje || 0)); });
         var top = track === 'psico' ? arr.filter(function (o) { return (+o.encaje || 0) >= 3 || isNew(o) || o.estado === 'Preparando' || o.estado === 'Enviada'; }) : arr;
         var low = arr.filter(function (o) { return top.indexOf(o) < 0; });
         var key = track + ':' + p;
-        h += '<details class="grp" data-g="' + esc(key) + '" id="prov-' + esc(p) + '"' + (openGroups[key] ? ' open' : '') + '><summary>' + chev + esc(p === 'Remoto' ? 'Desde casa, toda España' : p) + (PRIO[p] ? '<span class="sr"> (prioritaria)</span>' : '') + '<span data-newfor="' + esc(p) + ':' + track + '"></span><span class="n num">' + arr.length + '</span></summary><div class="body">';
+        h += '<details class="grp" data-g="' + esc(key) + '" id="prov-' + esc(p) + '"' + (openGroups[key] ? ' open' : '') + '><summary>' + chev + esc(p === 'Remoto' ? 'Desde casa, toda España' : ZLAB[p] || p) + (PRIO[p] ? '<span class="sr"> (prioritaria)</span>' : '') + '<span data-newfor="' + esc(p) + ':' + track + '"></span><span class="n num">' + arr.length + '</span></summary><div class="body">';
         h += top.map(ofertaCard).join('');
         if (low.length) h += '<details class="grp low"><summary>' + chev + 'Ver ' + low.length + ' con poco encaje</summary><div class="body">' + low.map(ofertaCard).join('') + '</div></details>';
         if (editing) h += '<div class="oferta"><button type="button" class="btn sm ghost" data-add-oferta="' + esc(p) + '">+ Añadir oferta en ' + esc(p) + '</button></div>';
@@ -709,12 +777,12 @@
     box.querySelectorAll('details.grp[data-g]').forEach(function (d) { d.addEventListener('toggle', function () { var k = d.getAttribute('data-g'); if (d.open) openGroups[k] = 1; else delete openGroups[k]; }); });
     var tiles = document.getElementById('provs'); if (tiles) tiles.hidden = track === 'remoto'; if (tiles && track !== 'remoto') {
       var gAll = groupByProv(mine.filter(activa));
-      tiles.innerHTML = PROVS.map(function (p) { var n = gAll[p].length; return '<button type="button" class="prov ' + (n ? 'hot' : 'zero') + (PRIO[p] ? ' prio' : '') + '" data-prov="' + esc(p) + '"' + (n ? '' : ' disabled') + '><span class="tilenew" data-newfor="' + esc(p) + ':' + track + '"></span><b class="num">' + n + '</b><span>' + esc(p) + (PRIO[p] ? '<span class="sr"> (prioritaria)</span>' : '') + '</span></button>'; }).join('');
+      tiles.innerHTML = ZONAS.map(function (p) { var n = gAll[p].length; return '<button type="button" class="prov ' + (n ? 'hot' : 'zero') + (PRIO[p] ? ' prio' : '') + '" data-prov="' + esc(p) + '"' + (n ? '' : ' disabled') + '><span class="tilenew" data-newfor="' + esc(p) + ':' + track + '"></span><b class="num">' + n + '</b><span>' + esc(p) + (PRIO[p] ? '<span class="sr"> (prioritaria)</span>' : '') + '</span></button>'; }).join('');
     }
     var seg = document.getElementById('seg'); if (seg) {
       var np = all.filter(function (o) { return activa(o) && trackOf(o) === 'psico'; }).length, nt = all.filter(function (o) { return activa(o) && trackOf(o) === 'tienda'; }).length;
       var nr = all.filter(function (o) { return activa(o) && trackOf(o) === 'remoto'; }).length;
-      seg.innerHTML = [['remoto', 'En remoto', nr], ['psico', 'Presencial', np], ['tienda', 'Tienda', nt]].filter(function (x) { return x[2] || x[0] !== 'remoto'; }).map(function (x) { return '<button type="button" class="sg' + (track === x[0] ? ' on' : '') + '" aria-pressed="' + (track === x[0]) + '" data-track="' + x[0] + '">' + x[1] + ' <span class="num">' + x[2] + '</span><span data-newfor="*:' + x[0] + '"></span></button>'; }).join('');
+      seg.innerHTML = [['remoto', 'En remoto', nr], ['psico', 'Presencial', np], ['tienda', 'Tienda', nt]].filter(function (x) { return x[2] || x[0] === 'psico'; }).map(function (x) { return '<button type="button" class="sg' + (track === x[0] ? ' on' : '') + '" aria-pressed="' + (track === x[0]) + '" data-track="' + x[0] + '">' + x[1] + ' <span class="num">' + x[2] + '</span><span data-newfor="*:' + x[0] + '"></span></button>'; }).join('');
     }
     var fl = document.getElementById('filters'); if (fl) {
       if (track !== 'psico') fl.innerHTML = '';
@@ -772,6 +840,7 @@
     var counts = { ofertas: activas, bolsas: boAb.length, centros: re.length, candidaturas: 0 };
     var h = '';
     h += '<header><h1>Bitácora de Fátima</h1>' + cat('happy') + '<p class="sub" id="progreso"></p></header>';
+    if ((d.tiendas || []).length) h += '<section id="turno" class="turno" aria-label="Tu turno en Primaprix"></section>';
     h += '<a class="juego-btn" href="juego.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span><span><b>Practicar el cambio</b><small>Juego de caja con billetes y monedas</small></span><span class="go" aria-hidden="true">›</span></a>';
     var cmn = (d.coches_manuales || []).length;
     if (co.length || cmn) h += '<button type="button" class="juego-btn coches-btn" id="abrir-coches"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg></span><span><b>Coches</b><small>' + co.length + ' automáticos' + (cmn ? ' y ' + cmn + ' manuales' : '') + ' hasta 6.000 €</small></span><span class="go" aria-hidden="true">›</span></button>';
@@ -788,9 +857,9 @@
     if (!bo.length) h += '<div class="panel"><p class="muted">Ninguna registrada todavía.</p></div>';
     else {
       var gb = groupByProv(boAb.map(function (b) { b._i = bo.indexOf(b); return b; })); h += '<div class="stack" id="bolsas-box">';
-      PROVS.concat(['Otras']).forEach(function (p) {
+      ZONAS.concat(['Otras']).forEach(function (p) {
         if (!gb[p].length) return;
-        h += '<details class="grp" id="bprov-' + esc(p) + '"' + (PRIO[p] ? ' open' : '') + '><summary>' + chev + esc(p === 'Otras' ? 'Toda Andalucía' : p) + '<span class="n num">' + gb[p].length + '</span></summary><div class="body">' + gb[p].map(function (b) { return bRow(b, b._i); }).join('') + '</div></details>';
+        h += '<details class="grp" id="bprov-' + esc(p) + '"' + (PRIO[p] ? ' open' : '') + '><summary>' + chev + esc(ZLAB[p] || p) + '<span class="n num">' + gb[p].length + '</span></summary><div class="body">' + gb[p].map(function (b) { return bRow(b, b._i); }).join('') + '</div></details>';
       });
       var bc = bo.filter(function (b) { return b.estado === 'Cerrada'; });
       if (bc.length) h += '<details class="grp"><summary>' + chev + 'Cerradas<span class="n num">' + bc.length + '</span></summary><div class="body">' + bc.map(function (b) { return bRow(b, bo.indexOf(b)); }).join('') + '</div></details>';
@@ -802,9 +871,9 @@
     if (!re.length) h += '<div class="panel"><p class="muted">Pendiente del mapa de recursos.</p></div>';
     else {
       var gr = groupByProv(re); h += '<div class="stack" id="centros-box">';
-      PROVS.concat(['Otras']).forEach(function (p) {
+      ZONAS.concat(['Otras']).forEach(function (p) {
         if (!gr[p].length) return;
-        h += '<details class="grp"><summary>' + chev + esc(p) + '<span class="n num">' + gr[p].length + '</span></summary><div class="body">';
+        h += '<details class="grp"><summary>' + chev + esc(ZLAB[p] || p) + '<span class="n num">' + gr[p].length + '</span></summary><div class="body">';
         gr[p].forEach(function (r) { h += '<div class="res"><b>' + esc(r.nombre) + (r.estado && r.estado !== 'Nueva' ? ' ' + pillEstado(r.estado) : '') + '</b><small>' + esc(r.tipo || '') + (r.localidad ? ' · ' + esc(r.localidad) : '') + '</small>' + (r.web ? '<a href="' + esc(r.web) + '" target="_blank" rel="noopener">Ver web</a>' : '') + '</div>'; });
         h += '</div></details>';
       });
@@ -816,9 +885,9 @@
 
     h += '<footer><button type="button" class="linkish" id="toggle-edit">' + (editing ? 'Terminar edición' : 'Editar a mano') + '</button><a href="#" id="salir">Olvidar el PIN en este teléfono</a></footer>';
     app.innerHTML = h;
-    renderOfertas(); renderCand(); renderHead(); observeSections();
+    renderOfertas(); renderCand(); renderHead(); renderTurno(); observeSections();
     gate.hidden = true; app.hidden = false;
-    if (Object.keys(pend).length && getToken()) sync();
+    if ((Object.keys(pend).length || Object.keys(pendC).length) && getToken()) sync();
   }
 
   function irA(go) {
@@ -863,7 +932,7 @@
     editingId = id || null;
     document.getElementById('dlg-oferta-title').textContent = o ? 'Editar oferta' : 'Nueva oferta';
     document.getElementById('del-oferta').hidden = !o;
-    fillSelect(formO.provincia, PROVS.concat(['Otras']), o ? o.provincia : (prov || 'Sevilla'));
+    fillSelect(formO.zona, ZONAS.concat(['Remoto']), o ? (o.modalidad === 'Remoto' ? 'Remoto' : zonaOf(o)) : (ZONAS.indexOf(prov) >= 0 || prov === 'Remoto' ? prov : 'Sevilla'));
     fillSelect(formO.estado, ESTADOS, o ? o.estado : 'Nueva');
     var ambitos = []; (DATA.ofertas || []).forEach(function (x) { if (x.ambito && ambitos.indexOf(x.ambito) < 0) ambitos.push(x.ambito); });
     ['Residencial mayores', 'Discapacidad intelectual', 'Salud mental', 'Daño cerebral', 'Psicooncología', 'Atención temprana', 'Igualdad y violencia de género', 'Servicios sociales públicos', 'Acción social'].forEach(function (a) { if (ambitos.indexOf(a) < 0) ambitos.push(a); });
@@ -879,7 +948,8 @@
   formO.addEventListener('submit', function (e) {
     e.preventDefault();
     var o = editingId ? DATA.ofertas.find(function (x) { return x.id === editingId; }) : { id: uid() };
-    ['provincia', 'estado', 'entidad', 'puesto', 'localidad', 'ambito', 'jornada', 'contrato', 'salario', 'fuente', 'fecha', 'enlace'].forEach(function (k) { var v = formO[k].value.trim(); if (v) o[k] = v; else delete o[k]; });
+    ['estado', 'entidad', 'puesto', 'localidad', 'ambito', 'jornada', 'contrato', 'salario', 'fuente', 'fecha', 'enlace'].forEach(function (k) { var v = formO[k].value.trim(); if (v) o[k] = v; else delete o[k]; });
+    var zv = formO.zona.value; if (zv === 'Remoto') { o.modalidad = 'Remoto'; o.provincia = 'Sevilla'; delete o.zona; } else { if (o.modalidad === 'Remoto') delete o.modalidad; o.zona = zv; o.provincia = zv === 'Sevilla' ? 'Sevilla' : 'Cádiz'; }
     var nl = formO.notas.value.split(/\n+/).map(function (x) { return x.trim().replace(/^[-•·]\s*/, ''); }).filter(Boolean); if (nl.length) o.notas = nl; else delete o.notas;
     var cl = formO.cv_puntos.value.split(/\n+/).map(function (x) { return x.trim().replace(/^[-•·]\s*/, ''); }).filter(Boolean); if (cl.length) o.cv_puntos = cl; else delete o.cv_puntos;
     var cm = formO.carta_motivo.value.trim(); if (cm) o.carta_motivo = cm; else delete o.carta_motivo;
@@ -899,7 +969,7 @@
     editingId = id || null;
     document.getElementById('dlg-cand-title').textContent = c ? 'Editar candidatura' : 'Nueva candidatura';
     document.getElementById('del-cand').hidden = !c;
-    fillSelect(formC.provincia, PROVS.concat(['Otras']), c ? c.provincia : 'Sevilla');
+    fillSelect(formC.provincia, ['Sevilla', 'Cádiz'], c ? c.provincia : 'Sevilla');
     fillSelect(formC.estado, ESTADOS.slice(3), c ? c.estado : 'Enviada');
     ['entidad', 'puesto', 'fecha', 'siguiente'].forEach(function (k) { formC[k].value = c && c[k] ? c[k] : ''; });
     if (!c) { var d = new Date(); formC.fecha.value = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear(); }
@@ -954,7 +1024,7 @@
       var body = JSON.stringify({ message: 'Actualización desde la web ' + new Date().toISOString().slice(0, 16), content: btoa(unescape(encodeURIComponent(JSON.stringify(payload)))), sha: cur.sha, branch: 'main' });
       var p = await fetch(api, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, hdr), body: body });
       if (!p.ok) throw new Error('No se ha podido guardar ahora. Prueba en un rato.');
-      LOADED_CT = payload.ct; dirty = false; pend = {}; lsSet('bitacora_pendientes', pend);
+      LOADED_CT = payload.ct; dirty = false; pend = {}; lsSet('bitacora_pendientes', pend); pendC = {}; lsSet('bitacora_cuad_pend', pendC);
       savemsg.textContent = 'Guardado. La web se refresca en uno o dos minutos.';
       setTimeout(function () { if (!dirty) savebar.hidden = true; }, 3500);
       render();
@@ -1096,6 +1166,143 @@
   document.getElementById('cvprint').addEventListener('click', function () { window.print(); });
   window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !cvwrap.hidden) closeSheet(); });
 
+
+  /* ---------- Mi semana en Primaprix ---------- */
+  var DSEM = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'], DCORTO = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+  function isoDia(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function lunesDe(d) { var x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; }
+  function masDias(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function tiendas() { return DATA.tiendas || []; }
+  function tiendaId(id) { return tiendas().find(function (t) { return t.id === id; }); }
+  function tiendaCod(c) { c = String(c || '').trim().toUpperCase(); if (!c) return null; return tiendas().find(function (t) { return String(t.codigo || '').trim().toUpperCase() === c; }) || null; }
+  function mapa(t) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('PrimaPrix ' + t.direccion + ', ' + t.localidad); }
+  function turnoDe(f) { return (DATA.cuadrante || {})[f] || null; }
+  var semLunes = null;
+  function setTurno(f, v) {
+    DATA.cuadrante = DATA.cuadrante || {};
+    if (v) DATA.cuadrante[f] = v; else delete DATA.cuadrante[f];
+    pendC.dias = pendC.dias || {}; pendC.dias[f] = v || null; lsSet('bitacora_cuad_pend', pendC);
+    afterLocalChange();
+  }
+  function setCodigo(id, c) {
+    var t = tiendaId(id); if (!t) return; t.codigo = c;
+    pendC.codigos = pendC.codigos || {}; pendC.codigos[id] = c; lsSet('bitacora_cuad_pend', pendC);
+    afterLocalChange();
+  }
+  function afterLocalChange() {
+    renderTurno(); if (!document.getElementById('semana-view').hidden) renderSemana();
+    if (getToken()) { clearTimeout(syncTimer); syncTimer = setTimeout(sync, 1500); }
+    else toast('Guardado en este móvil', 'Enviar a David', function () { sync(); });
+  }
+  function filaTurno(etq, f) {
+    var x = turnoDe(f);
+    if (!x) return '<div class="tdia vacio"><span class="k">' + etq + '</span><span class="v">Sin apuntar</span></div>';
+    if (x.libre) return '<div class="tdia libre"><span class="k">' + etq + '</span><span class="v">Libras</span></div>';
+    var t = tiendaId(x.t);
+    return '<div class="tdia"><span class="k">' + etq + '</span><span class="v">' + (t && t.codigo ? '<span class="cod">' + esc(t.codigo) + '</span>' : '') + esc(t ? t.nombre : (x.cod || 'Tienda')) + '</span>'
+      + '<span class="s">' + (x.h ? '<b>' + esc(x.h) + '</b>' : 'Sin horario') + (t ? ' · ' + esc(t.direccion) : '') + '</span>'
+      + (t ? '<a class="llegar go" href="' + esc(mapa(t)) + '" target="_blank" rel="noopener">Cómo llegar</a>' : '') + '</div>';
+  }
+  function renderTurno() {
+    var el = document.getElementById('turno'); if (!el) return;
+    var hoyD = new Date(), man = masDias(hoyD, 1);
+    el.innerHTML = '<div class="th"><h2>Primaprix</h2><button type="button" class="btn sm" id="abrir-semana">Mi semana</button></div>'
+      + filaTurno('Hoy · ' + DSEM[hoyD.getDay()], isoDia(hoyD)) + filaTurno('Mañana · ' + DSEM[man.getDay()], isoDia(man));
+  }
+  function fotoKey(l) { return 'bitacora_cuad_foto_' + isoDia(l); }
+  function renderSemana() {
+    var v = document.getElementById('semana-view'), l = semLunes, hoyI = isoDia(new Date()), dom = masDias(l, 6);
+    var rango = l.getDate() + (l.getMonth() !== dom.getMonth() ? ' de ' + MESES[l.getMonth()] : '') + ' al ' + dom.getDate() + ' de ' + MESES[dom.getMonth()];
+    var h = '<div><button type="button" class="back" id="cerrar-semana"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Bitácora</button></div>';
+    h += '<h1>Mi semana en Primaprix</h1>';
+    h += '<div class="wknav"><button type="button" data-sem="-7" aria-label="Semana anterior">‹</button><span class="num">Del ' + rango + '</span><button type="button" data-sem="7" aria-label="Semana siguiente">›</button></div>';
+    h += '<div class="dias">';
+    for (var i = 0; i < 7; i++) {
+      var d = masDias(l, i), f = isoDia(d), x = turnoDe(f), t = x && !x.libre ? tiendaId(x.t) : null;
+      var cls = 'dia' + (f === hoyI ? ' hoy' : '') + (x && x.libre ? ' libre' : '') + (!x ? ' vacio' : '');
+      var tit = !x ? 'Toca para apuntar' : x.libre ? 'Libras' : ((t && t.codigo ? t.codigo + ' · ' : '') + (t ? t.nombre : (x.cod || 'Tienda')));
+      h += '<button type="button" class="' + cls + '" data-dia="' + f + '"><span class="dd"><small>' + DCORTO[d.getDay()] + '</small><b class="num">' + d.getDate() + '</b></span><span class="dt">' + esc(tit) + '</span><span class="dh">' + esc(x && x.h ? x.h : (x && !x.libre ? 'Sin horario' : '')) + '</span><span class="ed" aria-hidden="true">' + (x ? 'Cambiar' : 'Apuntar') + '</span></button>';
+    }
+    h += '</div>';
+    var foto = null; try { foto = localStorage.getItem(fotoKey(l)); } catch (_) {}
+    h += '<section class="fotocuad"><h2>Foto del cuadrante</h2><p class="lead">Se guarda solo en este móvil, para tenerla a mano.</p>' + (foto ? '<a href="' + foto + '" target="_blank" rel="noopener"><img src="' + foto + '" alt="Foto del cuadrante de esta semana"></a>' : '')
+      + '<div class="row"><label class="btn">' + (foto ? 'Cambiar foto' : 'Añadir foto') + '<input type="file" accept="image/*" id="foto-cuad" hidden></label>' + (foto ? '<button type="button" class="btn ghost" id="quitar-foto">Quitar foto</button>' : '') + '</div></section>';
+    h += '<section><h2>Tiendas</h2><p class="lead">Escribe el código que usan en el cuadrante para cada tienda. Solo hace falta una vez.</p><div class="dias">';
+    tiendas().forEach(function (t) {
+      h += '<div class="tienda"><input value="' + esc(t.codigo || '') + '" data-codigo="' + esc(t.id) + '" aria-label="Código de ' + esc(t.nombre) + '" placeholder="Código" autocomplete="off"><b>' + esc(t.nombre) + '</b><small>' + esc(t.direccion) + ', ' + esc(t.localidad) + '</small><a href="' + esc(mapa(t)) + '" target="_blank" rel="noopener">Mapa</a></div>';
+    });
+    h += '</div></section>';
+    v.innerHTML = h;
+  }
+  var semScroll = 0;
+  function abrirSemana() {
+    semLunes = semLunes || lunesDe(new Date()); renderSemana(); semScroll = window.scrollY || 0;
+    app.hidden = true; document.getElementById('semana-view').hidden = false; window.scrollTo(0, 0);
+    try { history.pushState({ semana: 1 }, ''); } catch (_) {}
+    document.getElementById('cerrar-semana').focus();
+  }
+  function ocultarSemana() {
+    var v = document.getElementById('semana-view'); if (v.hidden) return;
+    v.hidden = true; app.hidden = false; renderTurno(); window.scrollTo(0, semScroll);
+  }
+  window.addEventListener('popstate', function () { if (!(history.state && history.state.semana)) ocultarSemana(); });
+  var dlgD = document.getElementById('dlg-dia'), formD = document.getElementById('form-dia'), diaF = null, diaSel = null;
+  function pintarOpts() {
+    document.getElementById('dia-opts').innerHTML = tiendas().map(function (t) { return '<button type="button" class="opt' + (diaSel === t.id ? ' on' : '') + '" data-opt="' + esc(t.id) + '" aria-pressed="' + (diaSel === t.id) + '"><span class="oc">' + esc(t.codigo || '—') + '</span><span>' + esc(t.nombre) + '</span><small>' + esc(t.direccion) + '</small></button>'; }).join('')
+      + '<button type="button" class="opt libre' + (diaSel === 'libre' ? ' on' : '') + '" data-opt="libre" aria-pressed="' + (diaSel === 'libre') + '"><span class="oc">Libre</span><span>Libro este día</span></button>';
+  }
+  function abrirDia(f) {
+    diaF = f; var x = turnoDe(f), d = new Date(f + 'T12:00:00');
+    document.getElementById('dlg-dia-title').textContent = DSEM[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()];
+    diaSel = x ? (x.libre ? 'libre' : x.t || null) : null;
+    var t = diaSel && diaSel !== 'libre' ? tiendaId(diaSel) : null;
+    formD.cod.value = t ? (t.codigo || '') : (x && x.cod) || ''; formD.h.value = x && x.h ? x.h : '';
+    document.getElementById('dia-borrar').hidden = !x; pintarOpts(); dlgD.showModal();
+  }
+  document.getElementById('dia-opts').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-opt]'); if (!b) return; diaSel = b.getAttribute('data-opt');
+    var t = tiendaId(diaSel); formD.cod.value = t ? (t.codigo || '') : ''; pintarOpts();
+  });
+  formD.cod.addEventListener('input', function () { var t = tiendaCod(formD.cod.value); if (t) { diaSel = t.id; pintarOpts(); } });
+  formD.addEventListener('submit', function (e) {
+    e.preventDefault(); var h = formD.h.value.trim(), cod = formD.cod.value.trim().toUpperCase();
+    if (!diaSel && cod) { var t = tiendaCod(cod); if (t) diaSel = t.id; }
+    if (!diaSel && !cod) { toast('Elige una tienda o «Libre»'); return; }
+    var v = diaSel === 'libre' ? { libre: true } : diaSel ? { t: diaSel } : { cod: cod };
+    if (h && diaSel !== 'libre') v.h = h;
+    if (diaSel && diaSel !== 'libre' && cod && !tiendaId(diaSel).codigo) setCodigo(diaSel, cod);
+    dlgD.close(); setTurno(diaF, v);
+  });
+  document.getElementById('dia-cancel').addEventListener('click', function () { dlgD.close(); });
+  document.getElementById('dia-borrar').addEventListener('click', function () { dlgD.close(); setTurno(diaF, null); });
+  function reducirFoto(file) {
+    return new Promise(function (res, rej) {
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () { var k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.8)); };
+      img.onerror = rej; img.src = url;
+    });
+  }
+  document.getElementById('semana-view').addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.closest('#cerrar-semana')) { if (history.state && history.state.semana) history.back(); else ocultarSemana(); return; }
+    var s = t.closest('[data-sem]'); if (s) { semLunes = masDias(semLunes, +s.getAttribute('data-sem')); renderSemana(); return; }
+    var d = t.closest('[data-dia]'); if (d) { abrirDia(d.getAttribute('data-dia')); return; }
+    if (t.closest('#quitar-foto')) { try { localStorage.removeItem(fotoKey(semLunes)); } catch (_) {} renderSemana(); }
+  });
+  document.getElementById('semana-view').addEventListener('change', async function (e) {
+    var inp = e.target;
+    if (inp.id === 'foto-cuad' && inp.files && inp.files[0]) {
+      try {
+        var data = await reducirFoto(inp.files[0]);
+        try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('bitacora_cuad_foto_') === 0 && k.slice(19) < isoDia(masDias(lunesDe(new Date()), -14))) localStorage.removeItem(k); }); localStorage.setItem(fotoKey(semLunes), data); }
+        catch (_) { toast('No cabe la foto en el móvil. Prueba con otra más pequeña.'); }
+        renderSemana();
+      } catch (_) { toast('No se ha podido abrir esa foto'); }
+      return;
+    }
+    var c = inp.getAttribute && inp.getAttribute('data-codigo'); if (c) setCodigo(c, inp.value.trim().toUpperCase());
+  });
+
   /* ---------- events ---------- */
   app.addEventListener('click', function (e) {
     var t = e.target;
@@ -1106,6 +1313,7 @@
     var c = t.closest('.chip[data-f]'); if (c) { filtro = c.getAttribute('data-f'); renderOfertas(); return; }
     var ir = t.closest('[data-ir]'); if (ir) { irA(ir.getAttribute('data-ir')); return; }
     var p = t.closest('.prov'); if (p) { var key = track + ':' + p.getAttribute('data-prov'); openGroups[key] = 1; var d = app.querySelector('details.grp[data-g="' + key + '"]'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
+    if (t.closest('#abrir-semana')) { abrirSemana(); return; }
     if (t.id === 'toggle-edit') { editing = !editing; render(); return; }
     var ao = t.closest('[data-add-oferta]'); if (ao) { openOferta(null, ao.getAttribute('data-add-oferta') || null); return; }
     var eo = t.closest('[data-edit-oferta]'); if (eo) { openOferta(eo.getAttribute('data-edit-oferta')); return; }
