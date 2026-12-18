@@ -11,23 +11,23 @@
   /* Una columna: cabecera con progreso y «Seguir viendo», pestañas de temporada, lista de capítulos. */
   :root {
     --ground: #f4f3ef; --surface: #ffffff; --surface-2: #efeee9; --ink: #16181b; --muted: #676c72;
-    --line: #e4e2dc; --accent: #0e7c6b; --accent-ink: #ffffff; --accent-soft: #e2f1ed;
+    --line: #e2e5ea; --accent: #c7377d; --accent-ink: #ffffff; --accent-soft: #fbe8f1;
     --ok: #3e7d5a; --ok-soft: #e3f0e8;
-    --t1: #0e7c6b; --t2: #2b5fb4; --t3: #6b5bb8;
+    --t1: #c7377d; --t2: #7547d1; --t3: #2f62d9;
     --display: "Inter Tight", "Inter", -apple-system, system-ui, sans-serif;
     --body: "Inter", -apple-system, system-ui, sans-serif;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --ground: #0f1112; --surface: #17191b; --surface-2: #202326; --ink: #eceeef; --muted: #9aa0a6;
-      --line: #2a2e32; --accent: #3cc2a6; --accent-ink: #052620; --accent-soft: #12302a;
+      --ground: #0e1014; --surface: #171a1f; --surface-2: #20242a; --ink: #eceef1; --muted: #9aa1ab;
+      --line: #2a2f36; --accent: #ff7eb6; --accent-ink: #0e1014; --accent-soft: #3a1b2c;
       --ok: #7fc39c; --ok-soft: #22352b; color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --ground: #0f1112; --surface: #17191b; --surface-2: #202326; --ink: #eceeef; --muted: #9aa0a6;
-      --line: #2a2e32; --accent: #3cc2a6; --accent-ink: #052620; --accent-soft: #12302a;
+    --ground: #0e1014; --surface: #171a1f; --surface-2: #20242a; --ink: #eceef1; --muted: #9aa1ab;
+      --line: #2a2f36; --accent: #ff7eb6; --accent-ink: #0e1014; --accent-soft: #3a1b2c;
     --ok: #7fc39c; --ok-soft: #22352b; color-scheme: dark;
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -144,9 +144,91 @@
   #tabbar { box-shadow: none; }
   @supports (backdrop-filter: blur(1px)) { #tabbar { background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: saturate(1.6) blur(18px); -webkit-backdrop-filter: saturate(1.6) blur(18px); } }
   #tabbar .tab { font-size: 11.5px; gap: 4px; }
+
+  /* =================================================================
+     Sistema 18/12/2026 (v2): neutros fríos + un color por sección.
+     Turnos azul, Ofertas ámbar, Oposiciones violeta, Violetta magenta.
+     Móvil: menú abajo. Ordenador (≥1000px): menú lateral y columnas.
+     ================================================================= */
+  :root {
+    --ground: #f5f6f8; --surface: #ffffff; --surface-2: #eef0f3; --ink: #14171c; --muted: #5f6772; --line: #e2e5ea;
+    --c-turnos: #2f62d9; --s-turnos: #e9effc;
+    --c-ofertas: #c96a06; --s-ofertas: #fcf0e0;
+    --c-bolsas: #7547d1; --s-bolsas: #f0eafb;
+    --c-violetta: #c7377d; --s-violetta: #fbe8f1;
+    --accent: var(--c-turnos); --accent-soft: var(--s-turnos); --accent-ink: #ffffff;
+    --ok: #18804f; --ok-soft: #e1f3e9; --new: #e5484d; --bad: #c4282f; --bad-soft: #fde8e8; --warn: #9a5b00; --warn-soft: #fdf0dc;
+    --sh: 0 1px 2px rgba(20, 23, 28, .05), 0 1px 3px rgba(20, 23, 28, .05);
+    --sh-up: 0 16px 40px rgba(20, 23, 28, .16);
+    --side: 256px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0e1014; --surface: #171a1f; --surface-2: #20242a; --ink: #eceef1; --muted: #9aa1ab; --line: #2a2f36;
+      --c-turnos: #7ea4ff; --s-turnos: #1a2540;
+      --c-ofertas: #f5a54a; --s-ofertas: #352612;
+      --c-bolsas: #b49bff; --s-bolsas: #271f3d;
+      --c-violetta: #ff7eb6; --s-violetta: #3a1b2c;
+      --accent-ink: #0e1014;
+      --ok: #5fd197; --ok-soft: #12301f; --new: #ff6369; --bad: #ff8a8f; --bad-soft: #3a1d1f; --warn: #f0b860; --warn-soft: #33270f;
+      --sh: 0 0 0 1px var(--line); --sh-up: 0 16px 40px rgba(0, 0, 0, .55);
+      color-scheme: dark;
+    }
+  }
+  body[data-tab="ofertas"] { --accent: var(--c-ofertas); --accent-soft: var(--s-ofertas); }
+  body[data-tab="bolsas"] { --accent: var(--c-bolsas); --accent-soft: var(--s-bolsas); }
+  body[data-tab="violetta"] { --accent: var(--c-violetta); --accent-soft: var(--s-violetta); }
+
+  /* menú: cada sección con su color; la activa con píldora detrás del icono */
+  #tabbar { border-top: 1px solid var(--line); }
+  #tabbar .tab { color: var(--muted); }
+  #tabbar .tab svg { box-sizing: content-box; padding: 4px 18px; border-radius: 999px; transition: background .18s, color .18s; }
+  #tabbar .tab[data-c="turnos"] { --tc: var(--c-turnos); --ts: var(--s-turnos); }
+  #tabbar .tab[data-c="ofertas"] { --tc: var(--c-ofertas); --ts: var(--s-ofertas); }
+  #tabbar .tab[data-c="bolsas"] { --tc: var(--c-bolsas); --ts: var(--s-bolsas); }
+  #tabbar .tab[data-c="violetta"] { --tc: var(--c-violetta); --ts: var(--s-violetta); }
+  #tabbar .tab.on { color: var(--ink); }
+  #tabbar .tab.on svg { background: var(--ts); color: var(--tc); }
+  #tabbar .tab:active { background: transparent; }
+  #tabbar .tbadge { top: 0; left: calc(50% + 10px); }
+  #tabbar .brand { display: none; }
+  .logo { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 30px; height: 30px; }
+  .logo i { border-radius: 4px; }
+  .logo i:nth-child(1) { background: var(--c-turnos); }
+  .logo i:nth-child(2) { background: var(--c-ofertas); }
+  .logo i:nth-child(3) { background: var(--c-bolsas); }
+  .logo i:nth-child(4) { background: var(--c-violetta); }
+
+  @media (hover: hover) {
+    #tabbar .tab:hover { color: var(--ink); }
+  }
+
+  /* ---------- ordenador ---------- */
+  @media (min-width: 1000px) {
+    body { padding-left: var(--side); }
+    #tabbar { top: 0; bottom: 0; right: auto; width: var(--side); display: flex; flex-direction: column; gap: 2px; padding: 28px 14px !important; border-top: 0; border-right: 1px solid var(--line); background: var(--surface) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    #tabbar .brand { display: grid; grid-template-columns: 30px 1fr; column-gap: 12px; align-items: center; padding: 0 10px 28px; }
+    #tabbar .brand .logo { grid-row: span 2; }
+    #tabbar .brand b { font-family: var(--display); font-size: 18px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; color: var(--ink); }
+    #tabbar .brand small { font-size: 13px; color: var(--muted); line-height: 1.2; }
+    #tabbar .tab { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 15px; font-weight: 500; position: relative; width: 100%; text-align: left; }
+    #tabbar .tab svg { padding: 0; background: transparent !important; width: 20px; height: 20px; }
+    #tabbar .tab:hover { background: var(--surface-2); }
+    #tabbar .tab.on { background: var(--ts); color: var(--ink); font-weight: 600; }
+    #tabbar .tab.on svg { color: var(--tc); }
+    #tabbar .tbadge { position: static; margin-left: auto; }
+  }
+  .tabs button.on, .tabs [aria-selected="true"] { color: var(--ink); }
+  @media (min-width: 1000px) {
+    .wrap { max-width: 960px; padding-inline: 48px; padding-block: 40px 64px; }
+    h1 { font-size: 40px; }
+    .list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .tabs { max-width: 520px; }
+  }
 </style>
 </head>
-<body>
+<body data-tab="violetta">
 <main class="wrap">
   <header>
     <h1>Violetta</h1>
@@ -160,10 +242,11 @@
   <p class="foot">Pulsa la portada o el título y el capítulo se ve aquí mismo, en grande y sin salir a TikTok. Marca el círculo cuando lo hayas visto; se guarda en este móvil.</p>
 </main>
 <nav id="tabbar" aria-label="Menú">
-  <a class="tab" href="./?tab=turnos"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M12 13v3l2 1.2"/></svg><span>Turnos</span></a>
-  <a class="tab" href="./?tab=ofertas"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg><span>Ofertas</span></a>
-  <a class="tab" href="./?tab=bolsas"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></svg><span>Oposiciones</span></a>
-  <a class="tab on" href="violetta.html" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg><span>Violetta</span></a>
+  <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Bitácora</b><small>de Fátima</small></div>
+  <a class="tab" data-c="turnos" href="./?tab=turnos"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M12 13v3l2 1.2"/></svg><span>Turnos</span></a>
+  <a class="tab" data-c="ofertas" href="./?tab=ofertas"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg><span>Ofertas</span></a>
+  <a class="tab" data-c="bolsas" href="./?tab=bolsas"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></svg><span>Oposiciones</span></a>
+  <a class="tab on" data-c="violetta" href="violetta.html" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg><span>Violetta</span></a>
 </nav>
 <div class="player" id="player" hidden role="dialog" aria-modal="true" aria-labelledby="p-ttl">
   <div class="top">

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1112" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
 <title>Bitácora de Fátima</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e7c6b'/%3E%3Cpath d='M24 46V18h18M24 31h14' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f62d9'/%3E%3Cpath d='M24 46V18h18M24 31h14' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -559,7 +559,7 @@
 
   /* acceso */
   #gate form { gap: 14px; }
-  .mark { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 20px; background: var(--accent); color: var(--accent-ink); box-shadow: var(--sh); }
+  .mark { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 20px; background: var(--c-turnos); color: var(--accent-ink); box-shadow: var(--sh); }
   #gate .cat { width: auto; height: auto; }
   #gate h1 { font-size: 28px; }
   #gate input { font-family: var(--display); font-size: 30px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--sh); }
@@ -712,6 +712,125 @@
   #savebar { background: var(--ink); color: var(--surface); }
   footer { border-top: 0; font-size: 13.5px; }
   footer a, footer .linkish { color: var(--muted); font-weight: 500; }
+
+  /* =================================================================
+     Sistema 18/12/2026 (v2): neutros fríos + un color por sección.
+     Turnos azul, Ofertas ámbar, Oposiciones violeta, Violetta magenta.
+     Móvil: menú abajo. Ordenador (≥1000px): menú lateral y columnas.
+     ================================================================= */
+  :root {
+    --ground: #f5f6f8; --surface: #ffffff; --surface-2: #eef0f3; --ink: #14171c; --muted: #5f6772; --line: #e2e5ea;
+    --c-turnos: #2f62d9; --s-turnos: #e9effc;
+    --c-ofertas: #c96a06; --s-ofertas: #fcf0e0;
+    --c-bolsas: #7547d1; --s-bolsas: #f0eafb;
+    --c-violetta: #c7377d; --s-violetta: #fbe8f1;
+    --accent: var(--c-turnos); --accent-soft: var(--s-turnos); --accent-ink: #ffffff;
+    --ok: #18804f; --ok-soft: #e1f3e9; --new: #e5484d; --bad: #c4282f; --bad-soft: #fde8e8; --warn: #9a5b00; --warn-soft: #fdf0dc;
+    --sh: 0 1px 2px rgba(20, 23, 28, .05), 0 1px 3px rgba(20, 23, 28, .05);
+    --sh-up: 0 16px 40px rgba(20, 23, 28, .16);
+    --side: 256px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0e1014; --surface: #171a1f; --surface-2: #20242a; --ink: #eceef1; --muted: #9aa1ab; --line: #2a2f36;
+      --c-turnos: #7ea4ff; --s-turnos: #1a2540;
+      --c-ofertas: #f5a54a; --s-ofertas: #352612;
+      --c-bolsas: #b49bff; --s-bolsas: #271f3d;
+      --c-violetta: #ff7eb6; --s-violetta: #3a1b2c;
+      --accent-ink: #0e1014;
+      --ok: #5fd197; --ok-soft: #12301f; --new: #ff6369; --bad: #ff8a8f; --bad-soft: #3a1d1f; --warn: #f0b860; --warn-soft: #33270f;
+      --sh: 0 0 0 1px var(--line); --sh-up: 0 16px 40px rgba(0, 0, 0, .55);
+      color-scheme: dark;
+    }
+  }
+  body[data-tab="ofertas"] { --accent: var(--c-ofertas); --accent-soft: var(--s-ofertas); }
+  body[data-tab="bolsas"] { --accent: var(--c-bolsas); --accent-soft: var(--s-bolsas); }
+  body[data-tab="violetta"] { --accent: var(--c-violetta); --accent-soft: var(--s-violetta); }
+
+  /* menú: cada sección con su color; la activa con píldora detrás del icono */
+  #tabbar { border-top: 1px solid var(--line); }
+  #tabbar .tab { color: var(--muted); }
+  #tabbar .tab svg { box-sizing: content-box; padding: 4px 18px; border-radius: 999px; transition: background .18s, color .18s; }
+  #tabbar .tab[data-c="turnos"] { --tc: var(--c-turnos); --ts: var(--s-turnos); }
+  #tabbar .tab[data-c="ofertas"] { --tc: var(--c-ofertas); --ts: var(--s-ofertas); }
+  #tabbar .tab[data-c="bolsas"] { --tc: var(--c-bolsas); --ts: var(--s-bolsas); }
+  #tabbar .tab[data-c="violetta"] { --tc: var(--c-violetta); --ts: var(--s-violetta); }
+  #tabbar .tab.on { color: var(--ink); }
+  #tabbar .tab.on svg { background: var(--ts); color: var(--tc); }
+  #tabbar .tab:active { background: transparent; }
+  #tabbar .tbadge { top: 0; left: calc(50% + 10px); }
+  #tabbar .brand { display: none; }
+  .logo { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 30px; height: 30px; }
+  .logo i { border-radius: 4px; }
+  .logo i:nth-child(1) { background: var(--c-turnos); }
+  .logo i:nth-child(2) { background: var(--c-ofertas); }
+  .logo i:nth-child(3) { background: var(--c-bolsas); }
+  .logo i:nth-child(4) { background: var(--c-violetta); }
+
+  @media (hover: hover) {
+    #tabbar .tab:hover { color: var(--ink); }
+  }
+
+  /* ---------- ordenador ---------- */
+  @media (min-width: 1000px) {
+    body { padding-left: var(--side); }
+    #tabbar { top: 0; bottom: 0; right: auto; width: var(--side); display: flex; flex-direction: column; gap: 2px; padding: 28px 14px !important; border-top: 0; border-right: 1px solid var(--line); background: var(--surface) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    #tabbar .brand { display: grid; grid-template-columns: 30px 1fr; column-gap: 12px; align-items: center; padding: 0 10px 28px; }
+    #tabbar .brand .logo { grid-row: span 2; }
+    #tabbar .brand b { font-family: var(--display); font-size: 18px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; color: var(--ink); }
+    #tabbar .brand small { font-size: 13px; color: var(--muted); line-height: 1.2; }
+    #tabbar .tab { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 15px; font-weight: 500; position: relative; width: 100%; text-align: left; }
+    #tabbar .tab svg { padding: 0; background: transparent !important; width: 20px; height: 20px; }
+    #tabbar .tab:hover { background: var(--surface-2); }
+    #tabbar .tab.on { background: var(--ts); color: var(--ink); font-weight: 600; }
+    #tabbar .tab.on svg { color: var(--tc); }
+    #tabbar .tbadge { position: static; margin-left: auto; }
+  }
+  /* ---------- bitácora: detalles con el nuevo sistema ---------- */
+  header.hdr .fecha { color: var(--muted); }
+  .turno .cuando, .turno .verall, .linkish, .tl a { color: var(--accent); }
+  .turno .cuando.hoy { background: var(--accent-soft); color: var(--accent); }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .pill.accent { background: var(--accent-soft); color: var(--accent); }
+  .fit i.on { background: var(--accent); }
+  .dc[data-dec="Preparando"].on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .prov b { color: var(--ink); }
+  .prov:active { background: var(--accent-soft); }
+  @media (hover: hover) {
+    a.btn:hover, button.btn:hover, label.btn:hover, .res a:hover { background: var(--line); }
+    .prov:hover, .wk button:hover { box-shadow: 0 0 0 1px var(--line), var(--sh); }
+    .drow:hover, a.drow:hover { background: var(--surface-2); }
+    .dc:hover, .chip:hover, .hchips button:hover, .tgrid button:hover { border-color: var(--muted); }
+    button.big:hover, a.llegar:hover { filter: brightness(1.06); }
+  }
+  @media (min-width: 640px) and (max-width: 999px) {
+    main { max-width: 720px; }
+  }
+  @media (min-width: 1000px) {
+    main { max-width: 1120px; padding: 40px 48px 64px !important; gap: 28px; }
+    header.hdr { padding: 0; }
+    header.hdr h1 { font-size: 40px; }
+    .vista { gap: 24px; }
+    #progreso { margin-top: -18px; }
+    /* turnos: próximo turno fijo a la izquierda, semana a la derecha */
+    .vista[data-panel="turnos"]:not([hidden]) { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 28px; align-items: start; }
+    #turno { position: sticky; top: 32px; }
+    /* ofertas y oposiciones: tarjetas en dos columnas dentro de cada grupo */
+    details.grp .body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); }
+    details.grp .body > .oferta, details.grp .body > .res, details.grp .body > p, details.grp .body > div { background: var(--surface); border-top: 0; }
+    details.grp .body > details.grp, details.grp .body > p, details.grp .body > div:not(.oferta):not(.res) { grid-column: 1 / -1; }
+    details.grp .body > :last-child:nth-child(odd):not(details) { grid-column: 1 / -1; }
+    .provs { max-width: 560px; }
+    .seg { max-width: 420px; }
+    .ahora { max-width: none; }
+    /* hojas: en ordenador, ventana centrada */
+    dialog.sheet { margin: auto; border-radius: 20px; max-width: 560px; max-height: 86vh; }
+    dialog.sheet .grab, dialog.sheet::before { display: none; }
+    #toast { left: calc(var(--side) + 24px); right: 24px; bottom: 24px; }
+    #savebar { left: var(--side); }
+    footer { padding-left: 0; }
+  }
 </style>
 </head>
 <body>
@@ -1129,7 +1248,7 @@
   ];
   var tabAct = null;
   function setTab(t, quieto) {
-    tabAct = t; lsSet('bitacora_tab', t);
+    tabAct = t; lsSet('bitacora_tab', t); document.body.setAttribute('data-tab', t);
     app.querySelectorAll('[data-panel]').forEach(function (v) { var p = v.getAttribute('data-panel'); v.hidden = !(p === t || (t === 'ofertas' && p === 'ofertas2')); });
     app.querySelectorAll('#tabbar [data-tab]').forEach(function (b) { var on = b.getAttribute('data-tab') === t; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     var ht = document.getElementById('htitle'); if (ht) ht.textContent = { turnos: 'Tus turnos', ofertas: 'Ofertas', bolsas: 'Oposiciones' }[t] || 'Hola, Fátima';
@@ -1187,9 +1306,9 @@
 
 
     h += '</div>';
-    h += '<nav id="tabbar" aria-label="Menú">' + TABS.filter(function (t) { return t[0] !== 'turnos' || hayTurnos; }).map(function (t) {
-      return t[0] === 'violetta' ? '<a href="violetta.html" class="tab">' + t[2] + '<span>' + t[1] + '</span></a>'
-        : '<button type="button" class="tab" data-tab="' + t[0] + '">' + t[2] + '<span>' + t[1] + '</span>' + (t[0] === 'ofertas' ? '<span class="tbadge" data-newfor="*"></span>' : '') + '</button>';
+    h += '<nav id="tabbar" aria-label="Menú">' + '<div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Bitácora</b><small>de Fátima</small></div>' + TABS.filter(function (t) { return t[0] !== 'turnos' || hayTurnos; }).map(function (t) {
+      return t[0] === 'violetta' ? '<a href="violetta.html" class="tab" data-c="violetta">' + t[2] + '<span>' + t[1] + '</span></a>'
+        : '<button type="button" class="tab" data-tab="' + t[0] + '" data-c="' + t[0] + '">' + t[2] + '<span>' + t[1] + '</span>' + (t[0] === 'ofertas' ? '<span class="tbadge" data-newfor="*"></span>' : '') + '</button>';
     }).join('') + '</nav>';
     h += '<footer><button type="button" class="linkish" id="toggle-edit">' + (editing ? 'Terminar edición' : 'Editar a mano') + '</button><a href="#" id="salir">Olvidar el PIN en este teléfono</a></footer>';
     app.innerHTML = h;
