@@ -318,6 +318,7 @@
   .vhead h1 { color: #fff; font-weight: 800; position: relative; z-index: 1; margin: 0; }
   .vhead .sub { color: rgba(255, 255, 255, .9); position: relative; z-index: 1; }
   .ep { border-radius: 18px; background: var(--surface); }
+  #tabbar .tab[data-c="cursos"] { --tc: var(--c-bolsas); --ts: var(--s-bolsas); }
 </style>
 </head>
 <body data-tab="violetta">
@@ -337,7 +338,7 @@
   <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Bitácora</b><small>de Fátima</small></div>
   <a class="tab" data-c="turnos" href="./?tab=turnos"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M12 13v3l2 1.2"/></svg><span>Turnos</span></a>
   <a class="tab" data-c="ofertas" href="./?tab=ofertas"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg><span>Ofertas</span></a>
-  <a class="tab" data-c="bolsas" href="./?tab=bolsas"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></svg><span>Oposiciones</span></a>
+  <a class="tab" data-c="cursos" href="./?tab=cursos"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-5M21.5 9v5"/></svg><span>Cursos</span></a>
   <a class="tab on" data-c="violetta" href="violetta.html" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg><span>Violetta</span></a>
 </nav>
 <div class="player" id="player" hidden role="dialog" aria-modal="true" aria-labelledby="p-ttl">

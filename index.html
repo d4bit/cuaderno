@@ -920,6 +920,34 @@
   }
   .strip .hoy, .strip .hoy.on { background: var(--grad); }
   .strip .hoy .l, .strip .hoy .d, .strip .hoy .c { color: #fff; }
+
+  /* cursos */
+  body[data-tab="cursos"] { --accent: var(--c-bolsas); --accent-soft: var(--s-bolsas); --grad: var(--g-bolsas); }
+  #tabbar .tab[data-c="cursos"] { --tc: var(--c-bolsas); --ts: var(--s-bolsas); }
+  #cursos { display: grid; gap: 16px; }
+  #cursos > .lead { margin: 0; color: var(--muted); }
+  .cursos { display: grid; gap: 14px; }
+  .curso { background: var(--surface); border-radius: var(--r); box-shadow: var(--sh); padding: 18px; display: grid; gap: 12px; }
+  .curso .ch { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .curso .rk { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: var(--grad); color: #fff; font-weight: 800; font-size: 18px; }
+  .curso .rk.ok { background: var(--ok-soft); color: var(--ok); }
+  .curso h3 { font-size: 17px; font-weight: 800; line-height: 1.25; margin: 0 0 6px; }
+  .curso .veces { display: block; height: 6px; border-radius: 99px; background: var(--accent-soft); overflow: hidden; margin-bottom: 4px; }
+  .curso .veces i { display: block; height: 100%; border-radius: 99px; background: var(--grad); }
+  .curso .ch small { color: var(--muted); font-size: 13px; font-weight: 600; }
+  .curso dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; font-size: 14.5px; }
+  .curso dt { color: var(--muted); font-weight: 600; }
+  .curso dd { margin: 0; }
+  .curso .cons { margin: 0; padding: 12px 14px; border-radius: 14px; background: var(--accent-soft); font-size: 14.5px; line-height: 1.45; }
+  .curso.tienes .cons { background: var(--ok-soft); }
+  .curso .opts { display: grid; gap: 8px; }
+  .curso .opts > a, .curso .opts > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  .curso .opts b { font-size: 14.5px; font-weight: 700; }
+  .curso .opts small { grid-column: 1; color: var(--muted); font-size: 13px; }
+  .curso .opts span { grid-row: 1 / span 2; grid-column: 2; color: var(--accent); font-weight: 800; font-size: 18px; }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  @media (hover: hover) { .curso .opts > a:hover { border-color: var(--accent); background: var(--accent-soft); } }
+  @media (min-width: 1000px) { .cursos { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
 </style>
 </head>
 <body>
@@ -1212,10 +1240,6 @@
       if (!activa(o) || o.estado === 'Enviada') return; var d = cierreOferta(o); if (!d) return; var n = diasHasta(d);
       if (n >= 0 && n <= 10) rows.push({ n: n, t: o.puesto, s: o.entidad, tag: cuando(n), go: 'o:' + o.id });
     });
-    (DATA.bolsas || []).forEach(function (b, i) {
-      if (b.estado === 'Cerrada') return; var d = parseCierre(b.plazo); if (!d) return; var n = diasHasta(d);
-      if (n >= 0 && n <= 10) rows.push({ n: n, t: b.organismo, s: 'Bolsa u oposición', tag: cuando(n), go: 'b:' + i });
-    });
     rows.sort(function (a, b) { return a.n - b.n; });
     (DATA.ofertas || []).filter(function (o) { return isNew(o) && (+o.encaje || 0) >= 4 && PRIO[o.provincia]; })
       .sort(function (a, b) { return (+b.encaje || 0) - (+a.encaje || 0); })
@@ -1332,7 +1356,7 @@
   var TABS = [
     ['turnos', 'Turnos', '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M12 13v3l2 1.2"/></svg>'],
     ['ofertas', 'Ofertas', '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg>'],
-    ['bolsas', 'Oposiciones', '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></svg>'],
+    ['cursos', 'Cursos', '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-5M21.5 9v5"/></svg>'],
     ['violetta', 'Violetta', '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>']
   ];
   var tabAct = null;
@@ -1340,7 +1364,7 @@
     tabAct = t; lsSet('bitacora_tab', t); document.body.setAttribute('data-tab', t);
     app.querySelectorAll('[data-panel]').forEach(function (v) { var p = v.getAttribute('data-panel'); v.hidden = !(p === t || (t === 'ofertas' && p === 'ofertas2')); });
     app.querySelectorAll('#tabbar [data-tab]').forEach(function (b) { var on = b.getAttribute('data-tab') === t; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-    var ht = document.getElementById('htitle'); if (ht) ht.textContent = { turnos: 'Tus turnos', ofertas: 'Ofertas', bolsas: 'Oposiciones' }[t] || 'Hola, Fátima';
+    var ht = document.getElementById('htitle'); if (ht) ht.textContent = { turnos: 'Tus turnos', ofertas: 'Ofertas', cursos: 'Cursos' }[t] || 'Hola, Fátima';
     if (!quieto) window.scrollTo(0, 0);
   }
 
@@ -1362,21 +1386,18 @@
     h += '<div class="seg" id="seg" role="group" aria-label="Tipo de trabajo"></div><div class="provs" id="provs"></div><div class="filters" id="filters" role="group" aria-label="Filtrar por ámbito"></div>';
     h += '<div class="stack" id="ofertas-box"></div></section>';
 
-    h += '</div><div class="vista" data-panel="bolsas">';
-    h += '<section id="bolsas"><h2>Bolsas y oposiciones <span class="n num">' + boAb.length + '</span></h2><p class="lead">Apúntate antes de que cierre el plazo.</p>';
-    var bRow = function (b, i) { return '<div class="res" id="bo-' + i + '"><b>' + esc(b.organismo) + ' ' + pillEstado(b.estado) + '</b><small>' + (b.plazo ? '<span class="plazo">Plazo: ' + esc(b.plazo) + '.</span> ' : '') + esc(b.detalle || '') + '</small>' + (b.enlace ? '<a href="' + esc(b.enlace) + '" target="_blank" rel="noopener">Ver</a>' : '') + '</div>'; };
-    if (!bo.length) h += '<div class="panel"><p class="muted">Ninguna registrada todavía.</p></div>';
-    else {
-      var gb = groupByProv(boAb.map(function (b) { b._i = bo.indexOf(b); return b; })); h += '<div class="stack" id="bolsas-box">';
-      ZONAS.concat(['Otras']).forEach(function (p) {
-        if (!gb[p].length) return;
-        h += '<details class="grp" id="bprov-' + esc(p) + '"' + (PRIO[p] ? ' open' : '') + '><summary>' + chev + esc(ZLAB[p] || p) + '<span class="n num">' + gb[p].length + '</span></summary><div class="body">' + gb[p].map(function (b) { return bRow(b, b._i); }).join('') + '</div></details>';
-      });
-      var bc = bo.filter(function (b) { return b.estado === 'Cerrada'; });
-      if (bc.length) h += '<details class="grp"><summary>' + chev + 'Cerradas<span class="n num">' + bc.length + '</span></summary><div class="body">' + bc.map(function (b) { return bRow(b, bo.indexOf(b)); }).join('') + '</div></details>';
-      h += '</div>';
-    }
-    h += '</section>';
+    h += '</div><div class="vista" data-panel="cursos">';
+    var cu = (d.cursos || []).slice().sort(function (a, b) { return (a.tienes ? 1 : 0) - (b.tienes ? 1 : 0) || (b.veces || 0) - (a.veces || 0); });
+    var maxV = cu.reduce(function (m, c) { return Math.max(m, c.veces || 0); }, 1);
+    h += '<section id="cursos"><p class="lead">Lo que más han pedido las ofertas que te han ido saliendo, de más a menos. Ninguno es obligatorio para trabajar de lo tuyo: elige según lo que te apetezca.</p><div class="cursos">';
+    cu.forEach(function (c, k) {
+      h += '<article class="curso' + (c.tienes ? ' tienes' : '') + '"><div class="ch">' + (c.tienes ? '<span class="rk ok">✓</span>' : '<span class="rk">' + (k + 1) + '</span>') + '<div><h3>' + esc(c.tema) + '</h3>' + (c.tienes ? '<span class="pill ok">Ya lo tienes</span>' : '<span class="veces"><i style="width:' + Math.round(100 * (c.veces || 0) / maxV) + '%"></i></span><small>Lo piden en unas ' + (c.veces || 0) + ' ofertas</small>') + '</div></div>';
+      h += '<dl><dt>Dónde</dt><dd>' + esc(c.donde || '') + '</dd><dt>Qué piden</dt><dd>' + esc(c.piden || '') + '</dd></dl><p class="cons">' + esc(c.consejo || '') + '</p>';
+      if (c.opciones && c.opciones.length) h += '<div class="opts">' + c.opciones.map(function (o) { return (o.u ? '<a href="' + esc(o.u) + '" target="_blank" rel="noopener">' : '<div>') + '<b>' + esc(o.n) + '</b><small>' + esc(o.e || '') + '</small>' + (o.u ? '<span aria-hidden="true">↗</span></a>' : '</div>'); }).join('') + '</div>';
+      h += '</article>';
+    });
+    if (!cu.length) h += '<div class="panel"><p class="muted">Todavía no hay cursos apuntados.</p></div>';
+    h += '</div></section>';
 
     h += '</div><div class="vista" data-panel="ofertas2">';
     h += '<section id="centros"><h2>Centros <span class="n num">' + re.length + '</span></h2><p class="lead">Para mandar el CV aunque no tengan oferta publicada.</p>';
@@ -1404,7 +1425,7 @@
     renderOfertas(); renderHead(); renderTurno(); renderSemana();
     gate.hidden = true; app.hidden = false;
     var qt = null; try { qt = new URLSearchParams(location.search).get('tab'); if (qt) history.replaceState(null, '', location.pathname); } catch (_) {}
-    var tg = ['turnos', 'ofertas', 'bolsas'].indexOf(qt) >= 0 ? qt : lsGet('bitacora_tab', null); setTab(tg && (tg !== 'turnos' || hayTurnos) ? tg : (hayTurnos ? 'turnos' : 'ofertas'), true);
+    if (qt === 'bolsas') qt = 'cursos'; var tg = ['turnos', 'ofertas', 'cursos'].indexOf(qt) >= 0 ? qt : lsGet('bitacora_tab', null); if (tg === 'bolsas') tg = 'cursos'; setTab(tg && (tg !== 'turnos' || hayTurnos) ? tg : (hayTurnos ? 'turnos' : 'ofertas'), true);
     if ((Object.keys(pend).length || Object.keys(pendC).length) && getToken()) sync();
   }
 
@@ -1416,8 +1437,7 @@
       setTab('ofertas'); openGroups[track + ':' + provOf(o)] = 1; renderOfertas();
       el = document.getElementById('of-' + o.id); if (el) { var lowd = el.closest('details.low'); if (lowd) lowd.open = true; }
     } else if (k[0] === 'b') {
-      setTab('bolsas');
-      el = document.getElementById('bo-' + k[1]); if (el) { var gd = el.closest('details'); if (gd) gd.open = true; }
+      setTab('cursos');
     }
     if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
   }
