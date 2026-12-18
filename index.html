@@ -1627,23 +1627,86 @@
   function abrirCalendario(l) {
     var dom = masDias(l, 6), h = '', n = 0;
     document.getElementById('leer-title').textContent = 'Pasar a tu Google Calendar';
-    h += '<p class="muted">Toca cada turno: se abre Google Calendar con todo rellenado y solo tienes que darle a <b>Guardar</b>. Usa tu cuenta de Gmail.</p><div class="dlist">';
+    prepararGoogle();
+    h += GCID ? '<p class="muted">Con un toque se crean todos en tu Google Calendar, con la dirección y un aviso una hora antes. Si cambias un día, vuelve a tocar y se actualiza.</p><div class="dlist">'
+      : '<p class="muted">Toca cada turno: se abre Google Calendar con todo rellenado y solo tienes que darle a <b>Guardar</b>. Usa tu cuenta de Gmail.</p><div class="dlist">';
     for (var i = 0; i < 7; i++) {
       var d = masDias(l, i), f = isoDia(d), x = turnoDe(f); if (!x || x.libre || f < isoDia(new Date())) continue; n++;
       var t = tiendaId(x.t), hecho = !!enCal[calKey(f, x)];
+      if (GCID) { h += '<div class="drow gcal' + (hecho ? ' hecho' : '') + '"><span class="dd"><small>' + DCORTO[d.getDay()] + '</small><b>' + d.getDate() + '</b></span><span class="info"><b>' + (t ? '<span class="k">' + esc(t.codigo) + '</span>' + esc(corto(t)) : 'Turno') + '</b><span>' + (x.h ? esc(bonita(x.h)) : 'Horario por confirmar') + '</span></span>' + (hecho ? '<span class="gc">En tu calendario</span>' : '<span></span>') + '</div>'; continue; }
       h += '<a class="drow gcal' + (hecho ? ' hecho' : '') + '" href="' + esc(gcalUrl(f, x)) + '" target="_blank" rel="noopener" data-gk="' + esc(calKey(f, x)) + '"><span class="dd"><small>' + DCORTO[d.getDay()] + '</small><b>' + d.getDate() + '</b></span><span class="info"><b>' + (t ? '<span class="k">' + esc(t.codigo) + '</span>' + esc(corto(t)) : 'Turno') + '</b><span>' + (x.h ? esc(bonita(x.h)) : 'Horario por confirmar') + '</span></span><span class="gc">' + (hecho ? 'Añadido' : 'Añadir') + '</span></a>';
     }
     h += '</div>';
     if (!n) h = '<p>Esta semana (' + l.getDate() + '–' + dom.getDate() + ' ' + MCORTO[dom.getMonth()] + ') no te quedan turnos por pasar.</p>';
     else h += '<button type="button" class="linkish" id="cal-ics">¿No usas Google Calendar? Descarga el archivo de calendario</button>';
     leerBody.innerHTML = h; calSemana = l;
-    leerFoot.innerHTML = '<button type="button" class="big soft" id="leer-cancel" style="grid-column:1/-1">Listo</button>';
+    leerFoot.innerHTML = GCID && n ? '<button type="button" class="quitar neutro" id="leer-cancel">Cerrar</button><button type="button" class="big" id="cal-auto">' + IC.cal + 'Pasar todo a mi Google Calendar</button>'
+      : '<button type="button" class="big soft" id="leer-cancel" style="grid-column:1/-1">Listo</button>';
     if (!dlgL.open) dlgL.showModal();
   }
   dlgL.addEventListener('click', function (e) {
     var a = e.target.closest('a.gcal'); if (a) { enCal[a.getAttribute('data-gk')] = 1; lsSet('bitacora_gcal', enCal); a.classList.add('hecho'); a.querySelector('.gc').textContent = 'Añadido'; return; }
     if (e.target.closest('#cal-ics') && calSemana) exportarSemana(calSemana);
+    if (e.target.closest('#cal-auto') && calSemana) pasarAuto(calSemana);
   });
+
+  /* ---------- Google Calendar automático (si hay ID de cliente de Google) ---------- */
+  var GCID = '__GCAL__'; if (GCID.indexOf('__') === 0) GCID = '';
+  var gTok = null, gExp = 0, gCli = null, gPend = null;
+  function prepararGoogle() {
+    if (!GCID || gCli) return;
+    if (window.google && google.accounts && google.accounts.oauth2) {
+      gCli = google.accounts.oauth2.initTokenClient({ client_id: GCID, scope: 'https://www.googleapis.com/auth/calendar.events', callback: function (r) {
+        var p = gPend; gPend = null; if (!p) return;
+        if (r.error) { p.rej(new Error('permiso')); return; }
+        gTok = r.access_token; gExp = Date.now() + ((+r.expires_in || 3600) - 60) * 1000; lsSet('bitacora_gcal_ok', 1); p.res(gTok);
+      }, error_callback: function () { var p = gPend; gPend = null; if (p) p.rej(new Error('permiso')); } });
+      return;
+    }
+    if (document.getElementById('gsi')) return;
+    var sc = document.createElement('script'); sc.id = 'gsi'; sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true; sc.onload = prepararGoogle; document.head.appendChild(sc);
+  }
+  function tokenGoogle() {
+    if (gTok && Date.now() < gExp) return Promise.resolve(gTok);
+    if (!gCli) return Promise.reject(new Error('cargando'));
+    return new Promise(function (res, rej) { gPend = { res: res, rej: rej }; gCli.requestAccessToken({ prompt: lsGet('bitacora_gcal_ok', 0) ? '' : 'consent' }); });
+  }
+  function eventoGoogle(f, x) {
+    var t = tiendaId(x.t), m = x.h && /^(\d{2}):(\d{2})-(\d{2}):(\d{2})$/.exec(x.h.split('-').map(pad).join('-'));
+    var ev = { id: 'pp' + f.replace(/-/g, ''), summary: 'Primaprix ' + (t ? t.codigo + ' ' + corto(t) : ''), reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 60 }] } };
+    if (t) ev.location = 'PrimaPrix, ' + t.direccion + ', ' + t.localidad;
+    if (m) { ev.start = { dateTime: f + 'T' + m[1] + ':' + m[2] + ':00', timeZone: 'Europe/Madrid' }; ev.end = { dateTime: f + 'T' + m[3] + ':' + m[4] + ':00', timeZone: 'Europe/Madrid' }; }
+    else { ev.start = { date: f }; ev.end = { date: isoDia(masDias(deIso(f), 1)) }; ev.description = 'Horario por confirmar'; }
+    return ev;
+  }
+  async function subirSemanaGoogle(l) {
+    var tok = await tokenGoogle(), api = 'https://www.googleapis.com/calendar/v3/calendars/primary/events', hdr = { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, n = 0;
+    for (var i = 0; i < 7; i++) {
+      var f = isoDia(masDias(l, i)), x = turnoDe(f), id = 'pp' + f.replace(/-/g, '');
+      if (f < isoDia(new Date())) continue;
+      if (x && !x.libre) {
+        var ev = eventoGoogle(f, x), r = await fetch(api, { method: 'POST', headers: hdr, body: JSON.stringify(ev) });
+        if (r.status === 409) r = await fetch(api + '/' + id, { method: 'PUT', headers: hdr, body: JSON.stringify(Object.assign(ev, { status: 'confirmed' })) });
+        if (r.status === 401) { gTok = null; throw new Error('permiso'); }
+        if (!r.ok) throw new Error('google');
+        enCal[calKey(f, x)] = 1; n++;
+      } else {
+        var d = await fetch(api + '/' + id, { method: 'DELETE', headers: hdr });
+        if (d.status === 401) { gTok = null; throw new Error('permiso'); }
+      }
+    }
+    lsSet('bitacora_gcal', enCal); return n;
+  }
+  async function pasarAuto(l) {
+    var b = document.getElementById('cal-auto'); if (b) { b.disabled = true; b.textContent = 'Pasando a tu calendario…'; }
+    try {
+      var n = await subirSemanaGoogle(l);
+      abrirCalendario(l); toast(n ? 'Listo: ' + n + (n === 1 ? ' turno en tu calendario' : ' turnos en tu calendario') : 'No quedaban turnos por pasar');
+    } catch (e) {
+      if (b) { b.disabled = false; b.textContent = 'Pasar todo a mi Google Calendar'; }
+      toast(e.message === 'permiso' ? 'Hace falta que permitas el acceso a tu calendario' : e.message === 'cargando' ? 'Un segundo, se está preparando. Vuelve a tocar.' : 'Google no ha respondido. Prueba en un rato.');
+    }
+  }
   window.__leerCuadrante = leerCuadrante;
 
   /* ---------- events ---------- */
