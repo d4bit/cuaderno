@@ -6,28 +6,28 @@
 <meta name="robots" content="noindex">
 <title>Violetta</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
   /* Una columna: cabecera con progreso y «Seguir viendo», pestañas de temporada, lista de capítulos. */
   :root {
-    --ground: #fbf8f8; --surface: #ffffff; --surface-2: #f3ecee; --ink: #2a2226; --muted: #7c6e72;
-    --line: #e8dde0; --accent: #a85c6b; --accent-ink: #ffffff; --accent-soft: #f4e3e7;
+    --ground: #f4f3ef; --surface: #ffffff; --surface-2: #efeee9; --ink: #16181b; --muted: #676c72;
+    --line: #e4e2dc; --accent: #0e7c6b; --accent-ink: #ffffff; --accent-soft: #e2f1ed;
     --ok: #3e7d5a; --ok-soft: #e3f0e8;
-    --t1: #a85c6b; --t2: #c2607c; --t3: #7d5a8c;
-    --display: "Bricolage Grotesque", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
-    --body: "Source Sans 3", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --t1: #0e7c6b; --t2: #2b5fb4; --t3: #6b5bb8;
+    --display: "Inter Tight", "Inter", -apple-system, system-ui, sans-serif;
+    --body: "Inter", -apple-system, system-ui, sans-serif;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --ground: #1b1619; --surface: #241e21; --surface-2: #2d2528; --ink: #f1e9eb; --muted: #a69aa0;
-      --line: #3a3034; --accent: #d48a9a; --accent-ink: #1b1619; --accent-soft: #3a2a30;
+      --ground: #0f1112; --surface: #17191b; --surface-2: #202326; --ink: #eceeef; --muted: #9aa0a6;
+      --line: #2a2e32; --accent: #3cc2a6; --accent-ink: #052620; --accent-soft: #12302a;
       --ok: #7fc39c; --ok-soft: #22352b; color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --ground: #1b1619; --surface: #241e21; --surface-2: #2d2528; --ink: #f1e9eb; --muted: #a69aa0;
-    --line: #3a3034; --accent: #d48a9a; --accent-ink: #1b1619; --accent-soft: #3a2a30;
+    --ground: #0f1112; --surface: #17191b; --surface-2: #202326; --ink: #eceeef; --muted: #9aa0a6;
+      --line: #2a2e32; --accent: #3cc2a6; --accent-ink: #052620; --accent-soft: #12302a;
     --ok: #7fc39c; --ok-soft: #22352b; color-scheme: dark;
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -130,6 +130,20 @@
   #tabbar .tab:active { background: var(--surface-2); }
   body.viendo #tabbar { display: none; }
   #tabbar { padding-left: max(8px, calc((100vw - 600px) / 2)); padding-right: max(8px, calc((100vw - 600px) / 2)); }
+
+  /* rediseño 18/12: igual que la bitácora */
+  body { font-size: 16px; letter-spacing: -0.006em; }
+  h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; }
+  .ep { border: 0; box-shadow: 0 1px 2px rgba(16, 20, 24, .04), 0 2px 8px rgba(16, 20, 24, .05); }
+  .ep.visto { box-shadow: none; }
+  .ep.next { box-shadow: inset 0 0 0 2px var(--accent); }
+  .seguir { border-radius: 16px; }
+  .tabs { border-radius: 12px; padding: 3px; }
+  .tabs button { border-radius: 10px; }
+  .info .parts a { border-radius: 8px; }
+  #tabbar { box-shadow: none; }
+  @supports (backdrop-filter: blur(1px)) { #tabbar { background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: saturate(1.6) blur(18px); -webkit-backdrop-filter: saturate(1.6) blur(18px); } }
+  #tabbar .tab { font-size: 11.5px; gap: 4px; }
 </style>
 </head>
 <body>
